@@ -10,7 +10,10 @@ in {
     "usr/lib/aarch64-linux-musl" = "${armMusl.musl}/lib";
     "usr/include/aarch64-linux-musl" = "${lib.getDev armMusl.musl}/include";
   };
-  bloodArmClang = armMusl.buildPackages.clang;
+  # Only the command: the full package would also set CC to the ARM compiler in the dev shell.
+  bloodArmClang = final.linkFarm "blood-arm-clang" {
+    "bin/aarch64-unknown-linux-musl-clang" = "${armMusl.buildPackages.clang}/bin/aarch64-unknown-linux-musl-clang";
+  };
 
   buildBloodPackage = args: let
     build = extra: prev.buildBloodPackage (args // extra);
