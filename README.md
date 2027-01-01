@@ -29,6 +29,20 @@ Don't reuse a name that nixpkgs already has, such as `hello`.
 `blood guide` explains the language, and `blood pkg search` lists the
 first-party packages.
 
+## Build for other systems
+
+Every project in `packages/` has these variants:
+
+| Target | Nix | In the dev shell: `blood build hello_blood.main -o FILE` plus |
+|---|---|---|
+| WebAssembly (WASI) | `nix build .#hello-blood.wasm` | `--target wasm32-wasip1` |
+| x86 Linux, static | `nix build .#hello-blood.x86_64-static` | `--target x86_64-unknown-linux-musl` |
+| ARM Linux, static | `nix build .#hello-blood.arm64-static` | `--target aarch64-unknown-linux-musl`, with `BLOOD_CC=aarch64-unknown-linux-musl-clang` set |
+
+Run WebAssembly with `wasmtime FILE`. The static builds are single files that
+run on any distro, and can only be built on x86_64 Linux. Nix runs the
+project's tests first, except for ARM.
+
 ## Update Blood
 
 Blood comes from [blood-nix](https://github.com/grisetio/blood-nix), so don't

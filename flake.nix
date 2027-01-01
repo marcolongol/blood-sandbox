@@ -45,6 +45,7 @@
       omninix = {
         # Each directory in packages/ becomes packages.<system>.<name>
         packagesDir = ./packages;
+        overlaysDir = ./overlays;
         # Adds pkgs.blood and pkgs.buildBloodPackage
         extraOverlays.blood = blood-nix.overlays.default;
       };
